@@ -1,1 +1,104 @@
-{"manga":[{"id":"1","slug":"solo-leveling","title":"التسوية الفردية","alternativeTitles":["Solo Leveling"],"cover":"https://picsum.photos/seed/solo-leveling/400/600","description":"في عالمٍ مليء بالبوابات والوحوش، يُصبح سونغ جين وو صياداً ضعيفاً، لكن نظاماً غامضاً يختاره ليمنحه قدرة رفع المستوى بلا حدود.","type":"manhwa","status":"ongoing","genres":[{"id":"action","name":"أكشن","slug":"action"},{"id":"fantasy","name":"فانتازيا","slug":"fantasy"}],"author":"Chugong","rating":9.5,"chapters":[{"id":"c1","number":1,"title":"البوابة الغامضة","publishedAt":"2024-01-01","pageCount":5},{"id":"c2","number":2,"title":"النظام","publishedAt":"2024-01-08","pageCount":6}]},{"id":"2","slug":"tower-of-god","title":"برج الإله","alternativeTitles":["Tower of God"],"cover":"https://picsum.photos/seed/tower-of-god/400/600","description":"يُغلق بام صديقته ريتشل خلف أبواب برجٍ غامض، فيسلك طريقاً محفوفاً بالمخاطر ليجدها.","type":"manhwa","status":"ongoing","genres":[{"id":"action","name":"أكشن","slug":"action"},{"id":"mystery","name":"غموض","slug":"mystery"}],"author":"SIU","rating":9.2,"chapters":[{"id":"c1","number":1,"title":"أعلى البرج","publishedAt":"2024-02-01","pageCount":5},{"id":"c2","number":2,"title":"الاختبار الأول","publishedAt":"2024-02-08","pageCount":6}]},{"id":"3","slug":"one-piece","title":"قطعة واحدة","alternativeTitles":["One Piece"],"cover":"https://picsum.photos/seed/one-piece/400/600","description":"لوفي فتىً يحلم بأن يصبح ملك القراصنة، يجمع طاقمه ويبحر بحثاً عن الكنز الأشهر.","type":"manga","status":"ongoing","genres":[{"id":"action","name":"أكشن","slug":"action"},{"id":"adventure","name":"مغامرة","slug":"adventure"}],"author":"أودا","rating":9.7,"chapters":[{"id":"c1","number":1,"title":"رجل القش","publishedAt":"2024-03-01","pageCount":5},{"id":"c2","number":2,"title":"الملك الجديد","publishedAt":"2024-03-08","pageCount":6}]},{"id":"4","slug":"berserk","title":"بيرسيرك","alternativeTitles":["Berserk"],"cover":"https://picsum.photos/seed/berserk/400/600","description":"غاتس محاربٌ وحيد يحمل سيفاً أكبر من جسده، يبحث عن معنى في عالمٍ قاسٍ ملأته الشياطين.","type":"manga","status":"hiatus","genres":[{"id":"action","name":"أكشن","slug":"action"},{"id":"horror","name":"رعب","slug":"horror"}],"author":"ميورا","rating":9.8,"chapters":[{"id":"c1","number":1,"title":"السيف الأسود","publishedAt":"2024-04-01","pageCount":5}]}]}
+{
+  "manga": [
+    {
+      "id": "martial-peak",
+      "slug": "martial-peak",
+      "title": "Martial Peak",
+      "alternativeTitles": [],
+      "cover": "https://cdn.fareeqx.com/images/manga/599433861601580190.jpg",
+      "description": " مانجا Martial Peak مترجمةMartial Peak رحلة الوصول إلى قمة فنون القتال هي رحلة وحيدة موحشة وطويلة. في مواجهة الشدائد يجب عليك البقاء على قيد الحياة والقتال بلا هوادة، وعندها فقط يمكنك اختراق ومتاب...",
+      "type": "manhua",
+      "status": "ongoing",
+      "genres": [
+        {
+          "id": "action",
+          "name": "أكشن",
+          "slug": "action"
+        }
+      ],
+      "rating": 9,
+      "chapters": [
+        {
+          "id": "3862",
+          "number": 3862,
+          "title": "فصل جديد\n                                        \n                                            الفصل 3862",
+          "publishedAt": "2026-12-19",
+          "pageCount": 7,
+          "pages": [
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/7a6a8699385c53f5804a1ea27abc9f90.01.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/d836dad4d90e40e09813f091c541720e.02.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/7dd2d666ec646accb56e75b611aa798f.03.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/be8537b026836ca94da0ed670fee3cfc.04.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/7eb8f70eab5d2477245b37cd403ec0c7.05.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/3d5fbca3d0ce35bea6f5ba1652592c43.06.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3862/6e33957682e30deaeff99e683d2b1ea9.07.webp"
+          ]
+        },
+        {
+          "id": "3861",
+          "number": 3861,
+          "title": "الفصل 3861\n                                                حياتي علي المحك!؟؟\n                                                \n                                                    \n                                                    1 year ago",
+          "publishedAt": "2026-12-19",
+          "pageCount": 7,
+          "pages": [
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/d4b11fdb61096874a855428e97742e69.01.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/cf23dd6027aabb563a7c46e12e0c96c4.02.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/5c57cad79ce760ef6de74d1fd2d1c9cb.03.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/c4d93d3c9b162f60576750a61ccd9c85.04.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/06fd739f21c1fb0776d007da1dff9377.05.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/dea9a3a3f56979523ccbad6473747a25.06.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3861/7fe52082e9f67988d6b214c3f3bdcf30.07.webp"
+          ]
+        },
+        {
+          "id": "3860",
+          "number": 3860,
+          "title": "الفصل 3860\n                                                الشخص الماثل أمامي...\n                                                \n                                                    \n                                                    1 year ago",
+          "publishedAt": "2026-12-19",
+          "pageCount": 8,
+          "pages": [
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/89063a2d16f36859401435a871ced41f.01.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/6d8aa925c72eef9c49651db03786913d.02.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/15c56b6fe7fdea05164d53d0fc6f8f01.03.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/a74e8356880b59a25fd1340c488600b1.04.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/de236adae4a3763f5d361fdea4c7a60a.05.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/41231e6a57190fb68b421e168b79a470.06.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/8c8e3caad3ad94266f344969fce77ed1.07.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3860/767c6e2d266a9e44d60539e5b815dec6.08.webp"
+          ]
+        },
+        {
+          "id": "3859",
+          "number": 3859,
+          "title": "الفصل 3859\n                                                لَم أعُد أطيقُ صبراً.\n                                                \n                                                    \n                                                    1 year ago",
+          "publishedAt": "2026-12-19",
+          "pageCount": 7,
+          "pages": [
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/552ca786b2e255d5661c1e650a3f6697.01.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/3a6bff1cd6b67b4f39a6c55c58a508f9.02.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/db968fd7c5bd548b6ea42f5f0f9dddac.03.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/baf2de8786ba7580c5dd1ca56f634cee.04.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/e745e1c5764bcedc54003c16d2e74110.05.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/0445378c4a0757a5a308379d6b9a10bb.06.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3859/b18c444d6f9b1c0774ecfbd095c277c2.07.webp"
+          ]
+        },
+        {
+          "id": "3858",
+          "number": 3858,
+          "title": "الفصل 3858\n                                                مشاعر شياو يانغ؟\n                                                \n                                                    \n                                                    1 year ago",
+          "publishedAt": "2026-12-19",
+          "pageCount": 6,
+          "pages": [
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3858/1a4e38f2df28078a5fe44eafcc9df34a.01.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3858/2e7050106542e6b89884626b12e0ce8f.02.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3858/11d218e94d3f9aa2a422a5b62b69cd6c.03.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3858/5e17846364dc785500e242d6552f708b.04.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3858/55475bded302546a87f0b16d496854be.05.webp",
+            "https://cdn.fareeqx.com/uploads/manga_4e732/3858/36f7eb1bc5461a799ecbc81d9675ac51.06.webp"
+          ]
+        }
+      ]
+    }
+  ]
+}

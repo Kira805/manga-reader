@@ -46,7 +46,10 @@ export const repo = {
     const all = (await loadAll()).map(toManga);
     let items = all;
     const { search, type, genre, status, sort = 'latest', page = 1, limit = 24 } = opts;
-    if (search) { const q = search.toLowerCase(); items = items.filter((m) => m.title.toLowerCase().includes(q)); }
+    if (search) {
+      const q = search.toLowerCase();
+      items = items.filter((m) => m.title.toLowerCase().includes(q));
+    }
     if (type) items = items.filter((m) => m.type === type);
     if (status) items = items.filter((m) => m.status === status);
     if (genre) items = items.filter((m) => m.genres.some((g: any) => g.slug === genre));
@@ -57,8 +60,12 @@ export const repo = {
     });
     const total = items.length;
     const totalPages = Math.max(1, Math.ceil(total / limit));
-    return { items: items.slice((page - 1) * limit, page * limit), total, page, limit, totalPages };
+    return {
+      items: items.slice((page - 1) * limit, page * limit),
+      total, page, limit, totalPages,
+    };
   },
+
   async getMangaBySlug(slug: string): Promise<MangaDetail | null> {
     const raw = (await loadAll()).find((m) => m.slug === slug);
     if (!raw) return null;
@@ -66,30 +73,48 @@ export const repo = {
     const chapters = [...raw.chapters].sort((a: any, b: any) => b.number - a.number);
     return { ...base, chapters };
   },
+
   async getChapter(slug: string, num: number): Promise<ChapterDetail | null> {
     const detail = await this.getMangaBySlug(slug);
     if (!detail) return null;
-    const ch = detail.chapters.find((c) => c.number === num);
+    const ch: any = detail.chapters.find((c) => c.number === num);
     if (!ch) return null;
     const nums = detail.chapters.map((c) => c.number).sort((a, b) => a - b);
     const idx = nums.indexOf(num);
+
+    // استخدام الصور الحقيقية إن وجدت، وإلا picsum
+    const pages: string[] = Array.isArray(ch.pages) && ch.pages.length > 0
+      ? ch.pages
+      : Array.from({ length: ch.pageCount || 5 }, (_, i) =>
+          `https://picsum.photos/seed/${slug}-${num}-${i + 1}/800/1200`
+        );
+
     return {
-      ...ch, mangaId: detail.id, mangaSlug: detail.slug, mangaTitle: detail.title,
-      pages: Array.from({ length: ch.pageCount }, (_, i) => `https://picsum.photos/seed/${slug}-${num}-${i + 1}/800/1200`),
+      ...ch,
+      mangaId: detail.id,
+      mangaSlug: detail.slug,
+      mangaTitle: detail.title,
+      pages,
       prevChapter: idx > 0 ? nums[idx - 1] : undefined,
       nextChapter: idx < nums.length - 1 ? nums[idx + 1] : undefined,
     };
   },
+
   async getAllGenres(): Promise<Genre[]> {
     const all = await loadAll();
     const map = new Map<string, Genre>();
     all.forEach((m: any) => m.genres.forEach((g: Genre) => map.set(g.slug, g)));
     return [...map.values()].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   },
+
   async getAllSlugs(): Promise<string[]> {
     return (await loadAll()).map((m: any) => m.slug);
   },
 };
 
-export const TYPE_LABELS: Record<string, string> = { manga: 'مانجا', manhwa: 'مانهوا', manhua: 'مانهوا صينية' };
-export const STATUS_LABELS: Record<string, string> = { ongoing: 'مستمر', completed: 'مكتمل', hiatus: 'متوقف' };
+export const TYPE_LABELS: Record<string, string> = {
+  manga: 'مانجا', manhwa: 'مانهوا', manhua: 'مانهوا صينية',
+};
+export const STATUS_LABELS: Record<string, string> = {
+  ongoing: 'مستمر', completed: 'مكتمل', hiatus: 'متوقف',
+};
