@@ -2,11 +2,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { repo, TYPE_LABELS, STATUS_LABELS } from '@/lib/data';
+import { ContinueButton } from '@/components/manga/ContinueButton';
 export const revalidate = 60;
 export default async function Page({ params }: { params: { slug: string } }) {
   const manga = await repo.getMangaBySlug(params.slug);
   if (!manga) notFound();
   const first = manga.chapters[manga.chapters.length - 1];
+  const totalPages = manga.chapters.reduce((sum, chapter) => sum + (chapter.pageCount || 0), 0);
   return (
     <div className="space-y-8">
       <div className="flex flex-col gap-6 sm:flex-row">
@@ -19,12 +21,16 @@ export default async function Page({ params }: { params: { slug: string } }) {
             <span className="rounded bg-brand-100 px-2 py-1 text-brand-800 dark:bg-brand-950 dark:text-brand-300">{TYPE_LABELS[manga.type]}</span>
             <span className="rounded bg-gray-100 px-2 py-1 dark:bg-gray-800">{STATUS_LABELS[manga.status]}</span>
             {manga.rating && <span className="rounded bg-yellow-100 px-2 py-1 text-yellow-800">⭐ {manga.rating}</span>}
+            <span className="rounded bg-gray-100 px-2 py-1 dark:bg-gray-800">{new Intl.NumberFormat('ar-EG').format(totalPages)} صفحة</span>
           </div>
           <p className="text-sm text-gray-700 dark:text-gray-300">{manga.description}</p>
           <div className="flex gap-2 flex-wrap">
             {manga.genres.map(g => <Link key={g.id} href={`/library?genre=${g.slug}`} className="rounded-full border px-3 py-1 text-xs">{g.name}</Link>)}
           </div>
-          {first && <Link href={`/read/${manga.slug}/${first.number}`} className="inline-block rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-bold text-white">ابدأ القراءة</Link>}
+          <div className="flex flex-wrap gap-3">
+            {first && <Link href={`/read/${manga.slug}/${first.number}`} className="inline-block rounded-lg bg-brand-600 px-6 py-2.5 text-sm font-bold text-white">ابدأ القراءة</Link>}
+            <ContinueButton slug={manga.slug} />
+          </div>
         </div>
       </div>
       <section>
