@@ -47,8 +47,15 @@ export const repo = {
     let items = all;
     const { search, type, genre, status, sort = 'latest', page = 1, limit = 24 } = opts;
     if (search) {
-      const q = search.toLowerCase();
-      items = items.filter((m) => m.title.toLowerCase().includes(q));
+      const q = search.trim().toLocaleLowerCase('ar');
+      items = items.filter((m) => {
+        const haystacks = [
+          m.title,
+          ...(m.alternativeTitles ?? []),
+          ...m.genres.flatMap((genre) => [genre.name, genre.slug]),
+        ];
+        return haystacks.some((value) => value.toLocaleLowerCase('ar').includes(q));
+      });
     }
     if (type) items = items.filter((m) => m.type === type);
     if (status) items = items.filter((m) => m.status === status);
@@ -109,6 +116,37 @@ export const repo = {
 
   async getAllSlugs(): Promise<string[]> {
     return (await loadAll()).map((m: any) => m.slug);
+  },
+
+  async getStats(): Promise<{
+    totalManga: number;
+    totalChapters: number;
+    totalPages: number;
+    lastUpdatedAt: string | null;
+  }> {
+    const all = await loadAll();
+    let totalChapters = 0;
+    let totalPages = 0;
+    let lastUpdatedAt: string | null = null;
+
+    for (const manga of all) {
+      const chapters = Array.isArray(manga.chapters) ? manga.chapters : [];
+      totalChapters += chapters.length;
+      for (const chapter of chapters) {
+        totalPages += Array.isArray(chapter.pages) && chapter.pages.length > 0
+          ? chapter.pages.length
+          : Number(chapter.pageCount) || 0;
+        const publishedAt = chapter.publishedAt || manga.updatedAt;
+        if (publishedAt && (!lastUpdatedAt || new Date(publishedAt) > new Date(lastUpdatedAt))) {
+          lastUpdatedAt = publishedAt;
+        }
+      }
+      if (manga.updatedAt && (!lastUpdatedAt || new Date(manga.updatedAt) > new Date(lastUpdatedAt))) {
+        lastUpdatedAt = manga.updatedAt;
+      }
+    }
+
+    return { totalManga: all.length, totalChapters, totalPages, lastUpdatedAt };
   },
 };
 
